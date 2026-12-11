@@ -19,6 +19,10 @@ group = mod_group_id
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name "CaffeineMC"
+        url "https://maven.caffeinemc.net/releases" // or /snapshots
+    }
 }
 
 base {
@@ -141,6 +145,8 @@ dependencies {
 
     implementation "org.luaj:luaj-jse:3.0.1"
     additionalRuntimeClasspath("org.luaj:luaj-jse:3.0.1")
+
+    implementation "net.caffeinemc:sodium-neoforge-api:0.8.15+mc1.21.1"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

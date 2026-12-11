@@ -1,6 +1,7 @@
 {
   "required": true,
   "package": "org.verselstudios.noisecustomizer.mixin",
+  "plugin": "org.verselstudios.noisecustomizer.mixin.plugin.NoiseCustomizerMixinConfigPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "EntitySectionStorageMixin",
@@ -55,6 +56,7 @@
     "client.MixinDebugScreenOverlay",
     "client.MixinKeyboardHandler",
     "client.MixinLevelRenderer",
-    "client.MixinSectionCompiler"
+    "client.MixinSectionCompiler",
+    "client.SodiumWorldSpaceRendererMixin"
   ]
 }
