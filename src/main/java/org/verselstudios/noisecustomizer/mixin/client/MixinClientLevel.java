@@ -23,8 +23,6 @@ public class MixinClientLevel {
             Class<T> entityClass,
             LevelCallback<T> callback
     ) {
-        System.out.println("USING EXTENDED CLIENT ENTITY STORAGE");
-
         return new ExtendedTransientEntitySectionManager<>(
                 entityClass,
                 callback

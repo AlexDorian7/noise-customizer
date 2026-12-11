@@ -29,5 +29,6 @@
   "noisecustomizer.configuration.newNoiseType": "New Noise Type",
   "noisecustomizer.configuration.wrapPeriod": "Wrap Period",
   "noisecustomizer.configuration.floatPhysics": "Float based Physics",
-  "noisecustomizer.configuration.worldSpaceRendering": "World Space Rendering"
+  "noisecustomizer.configuration.worldSpaceRendering": "World Space Rendering",
+  "noisecustomizer.configuration.generateFarChunks": "Generate Far Chunks"
 }

@@ -13,10 +13,6 @@ import org.verselstudios.noisecustomizer.overwrites.entities.ExtendedPersistentE
 @Mixin(ServerLevel.class)
 public class MixinServerLevel {
 
-    static {
-        System.out.println("LOADING SERVER LEVEL MIXIN");
-    }
-
     @Redirect(
             method = "<init>",
             at = @At(
@@ -25,7 +21,6 @@ public class MixinServerLevel {
             )
     )
     private <T extends EntityAccess> PersistentEntitySectionManager<T> replaceEntityManager(Class<T> entityClass, net.minecraft.world.level.entity.LevelCallback<T> callbacks, EntityPersistentStorage<T> storage) {
-        System.out.println("RUNNING SERVER LEVEL MIXIN");
         if (Config.FIX_SECTIONS.get()) {
             return new ExtendedPersistentEntitySectionManager<>(entityClass, callbacks, storage);
         } else {

@@ -16,6 +16,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 
+import org.verselstudios.noisecustomizer.utils.WorldBounds;
+
 import java.util.Locale;
 
 @Mixin(LevelReader.class)
@@ -36,17 +38,24 @@ public interface MixinLevelReader extends BlockAndTintGetter {
      */
     @Overwrite
     default Holder<Biome> getNoiseBiome(int x, int y, int z) {
+        int chunkX = QuartPos.toSection(x);
+        int chunkZ = QuartPos.toSection(z);
+
+        // Chunks beyond the 32-bit limit are never generated, so their proto chunks
+        // never receive biomes. Sample the biome straight from the generator instead
+        // of asking for a chunk that will never exist.
+        if (!WorldBounds.isChunkAllowed(chunkX, chunkZ)) {
+            return this.getUncachedNoiseBiome(x, y, z);
+        }
+
         try {
-//            System.out.println("Versel: Quart Pos: " + x + ", " + y + ", " + z);
-//            System.out.println("Versel: Chunk Pos: " + QuartPos.toSection(x) + ", " + QuartPos.toSection(z));
-            ChunkAccess chunkaccess = this.getChunk(QuartPos.toSection(x), QuartPos.toSection(z), ChunkStatus.BIOMES, false);
+            ChunkAccess chunkaccess = this.getChunk(chunkX, chunkZ, ChunkStatus.BIOMES, false);
             return chunkaccess != null ? chunkaccess.getNoiseBiome(x, y, z) : this.getUncachedNoiseBiome(x, y, z);
         } catch (Throwable t) {
-            System.out.println("Versel: Quart Pos: " + x + ", " + y + ", " + z);
-            System.out.println("Versel: Chunk Pos: " + QuartPos.toSection(x) + ", " + QuartPos.toSection(z));
-            CrashReport crashReport = CrashReport.forThrowable(t, "Versel Debug Code");
-            CrashReportCategory category = crashReport.addCategory("VERSEL");
-            category.setDetail("Given chunk", String.format(Locale.ROOT, "%d, %d", x, z));
+            CrashReport crashReport = CrashReport.forThrowable(t, "Checking biomes at border chunk");
+            CrashReportCategory category = crashReport.addCategory("NoiseCustomizer");
+            category.setDetail("Quart pos", String.format(Locale.ROOT, "%d, %d, %d", x, y, z));
+            category.setDetail("Chunk pos", String.format(Locale.ROOT, "%d, %d", chunkX, chunkZ));
             throw new ReportedException(crashReport);
         }
     }

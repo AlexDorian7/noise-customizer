@@ -209,17 +209,33 @@ public class ExtendedThreadedLevelLightEngine extends ThreadedLevelLightEngine i
         for (j = 0; objectlistiterator.hasNext() && j < i; j++) {
             Pair<ExtendedThreadedLevelLightEngine.TaskType, Runnable> pair = objectlistiterator.next();
             if (pair.getFirst() == ExtendedThreadedLevelLightEngine.TaskType.PRE_UPDATE) {
-                pair.getSecond().run();
+                try {
+                    pair.getSecond().run();
+                } catch (Throwable t) {
+                    // A single bad task (e.g. light coordinates overflowing int past the
+                    // 32-bit border) must not abort the update cycle: the POST_UPDATE phase
+                    // below is what completes the chunk light futures, and if it never
+                    // runs, every chunk task waiting on them suspends forever.
+                    LOGGER.error("Exception in light PRE_UPDATE task", t);
+                }
             }
         }
 
         objectlistiterator.back(j);
-        engine.runLightUpdates();
+        try {
+            engine.runLightUpdates();
+        } catch (Throwable t) {
+            LOGGER.error("Exception in light engine update", t);
+        }
 
         for (int k = 0; objectlistiterator.hasNext() && k < i; k++) {
             Pair<ExtendedThreadedLevelLightEngine.TaskType, Runnable> pair1 = objectlistiterator.next();
             if (pair1.getFirst() == ExtendedThreadedLevelLightEngine.TaskType.POST_UPDATE) {
-                pair1.getSecond().run();
+                try {
+                    pair1.getSecond().run();
+                } catch (Throwable t) {
+                    LOGGER.error("Exception in light POST_UPDATE task", t);
+                }
             }
 
             objectlistiterator.remove();

@@ -18,10 +18,15 @@ public class MixinBoundingBox {
     @Shadow private int minZ;
     @Shadow private int maxZ;
 
-    // DOes nothing rn
+    // Computes the center with long math so boxes near the 32-bit block limit cannot
+    // overflow (vanilla and the old version here both overflowed on maxX - minX).
     @Inject(method = "getCenter", at = @At("HEAD"), cancellable = true)
     public void getCenter(CallbackInfoReturnable<BlockPos> cir) {
-        cir.setReturnValue(new BlockPos(this.minX + (this.maxX - this.minX + 1) / 2, this.minY + (this.maxY - this.minY + 1) / 2, this.minZ + (this.maxZ - this.minZ + 1) / 2));
+        cir.setReturnValue(new BlockPos(
+                (int) (this.minX + ((long) this.maxX - this.minX + 1) / 2),
+                (int) (this.minY + ((long) this.maxY - this.minY + 1) / 2),
+                (int) (this.minZ + ((long) this.maxZ - this.minZ + 1) / 2)
+        ));
         cir.cancel();
     }
 }

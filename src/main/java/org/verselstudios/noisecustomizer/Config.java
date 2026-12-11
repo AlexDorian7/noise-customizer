@@ -35,6 +35,10 @@ public class Config {
             .comment("Enable the fringelands by using float in smoothstep and lerp.")
             .define("enableFringelands", false);
 
+    public static final ModConfigSpec.BooleanValue GENERATE_FAR_CHUNKS = BUILDER
+            .comment("Attempt to generate chunks right next to the border. This can cause many problems. This works best in worlds with no structures and no features, like a superflat world.")
+            .define("generateFarChunks", false);
+
     public static final ModConfigSpec.IntValue GEN_OFFSET = BUILDER
             .comment("Amount in chunks to offset generation by")
             .defineInRange("genOffset", 0, Integer.MIN_VALUE, Integer.MAX_VALUE);

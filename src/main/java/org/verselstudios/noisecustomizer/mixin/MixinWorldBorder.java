@@ -16,6 +16,6 @@ public abstract class MixinWorldBorder {
     @Inject(method = "<init>", at = @At("RETURN"))
     private void handleConstructor(CallbackInfo ci) {
         this.absoluteMaxSize = Integer.MAX_VALUE;
-        setSize(4294967294D);
+        setSize(4294967262D);
     }
 }

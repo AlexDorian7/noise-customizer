@@ -14,6 +14,7 @@ import org.verselstudios.noisecustomizer.overwrites.light.ExtendedThreadedLevelL
 
 @Mixin(ChunkMap.class)
 public class MixinChunkMap {
+
     @Shadow @Final
     ServerLevel level;
 
