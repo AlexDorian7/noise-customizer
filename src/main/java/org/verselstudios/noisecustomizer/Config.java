@@ -22,6 +22,15 @@ public class Config {
             .comment("Enables fluid generation. This can be laggy in the farlands when a lot of lava and water touch.")
             .define("generateFluids", true);
 
+    public static final ModConfigSpec.BooleanValue FLOAT_PHYSICS = BUILDER
+            .comment("Use float in physics calculation.")
+            .define("floatPhysics", false);
+
+    public static final ModConfigSpec.BooleanValue WORLD_SPACE_RENDERING = BUILDER
+            .comment("Render terrain in world space using floats.")
+            .define("worldSpaceRendering", false);
+
+
     public static final ModConfigSpec.BooleanValue ENABLE_FRINGELANDS = BUILDER
             .comment("Enable the fringelands by using float in smoothstep and lerp.")
             .define("enableFringelands", false);

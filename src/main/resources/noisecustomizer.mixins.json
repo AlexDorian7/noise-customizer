@@ -7,18 +7,22 @@
     "EntitySectionStorageMixin",
     "LevelMixin",
     "MinixChunkPos",
+    "MixinAABB",
     "MixinAquiferNoisedBasedAquifer",
     "MixinBlendedNoise",
+    "MixinBoundingBox",
     "MixinChunk",
     "MixinChunkGenerationTask",
     "MixinChunkMap",
     "MixinDedicatedServerProperties",
     "MixinDimensionType",
     "MixinEntity",
+    "MixinEntityDimension",
     "MixinFriendlyByteBuf",
     "MixinImprovedNoise",
     "MixinLevelReader",
     "MixinMinecraftServer",
+    "MixinMineShaftPiece",
     "MixinNoiseBasedChunkGenerator",
     "MixinNoiseChunk",
     "MixinNoiseDensityFunction",
@@ -31,7 +35,6 @@
     "MixinWorldBorderCommand",
     "MixinWorldBorderSettings",
     "MixinWorldgenRandom",
-    "MixinWorldgenRegion",
     "PerlinNoiseAccessor"
   ],
   "injectors": {
@@ -46,6 +49,7 @@
     "client.MixinClientLevel",
     "client.MixinDebugScreenOverlay",
     "client.MixinKeyboardHandler",
-    "client.MixinLevelRenderer"
+    "client.MixinLevelRenderer",
+    "client.MixinSectionCompiler"
   ]
 }
